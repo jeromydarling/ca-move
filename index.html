@@ -97,6 +97,7 @@
     <span><i style="background:#2563eb"></i>Kids &amp; family</span>
     <span><i style="background:#b8860b"></i>Parishes</span>
     <span><i style="background:#65a30d"></i>Walkable neighborhoods</span>
+    <span><i style="background:#d6336c"></i>Community living</span>
   </div>
 </section>
 
@@ -254,6 +255,7 @@
   <h2>Housing <span class="sub">— January base options</span></h2>
   <div class="grid two">
     <div class="card"><div class="t">THE GOAL — a walkable neighborhood, with the kids (his word, Dec 7, 2026)</div><p>Beyond the January landing: <b>live in a walkable Long Beach neighborhood with the kids, in a fun apartment.</b> The map now carries every neighborhood at or above the city's walkability average (iHuus ranking, Jul 2026) as green pins, each with its score — 30 neighborhoods from Belmont Park and Alamitos Beach (10/10) down to the Poly High District (9.5/10). Apartment hunting for the family chapter aims inside those pins.</p></div>
+    <div class="card"><div class="t">COMMUNITY LIVING — in community, not just near people (his word, Dec 7, 2026)</div><p>Beyond walkable, he wants <b>neighbors</b>: twin homes and small complexes where people actually know each other. There is no established cohousing in Long Beach, so the map's pink Community pins carry the real shapes: <b>five courtyard rentals verified Dec 7</b> — 730 Pine Ave ($2,250, courtyard community, Willmore City), 316 Gladys Ave ($2,195, 2nd month free, Bluff Heights), 340 W 9th St ($2,000, 1920s 4-unit), 626 Park Ave ($2,295, Belmont Heights), 355 Coronado Ave (from $1,995, 2nd month free) — plus the historic courts to walk (Eliot Lane, Brenner Place), Windward Village's resident-owned co-op, and LA Eco-Village in Koreatown, the region's one true intentional community (a field trip, not a landing spot). Honest catch: free-month specials ride on 10–12 month leases; nobody offers 6 months + a free month. Full brief: workspace file community-living-brief.md.</p></div>
     <div class="card"><div class="t">GONE — Comfy Retreat, Alamitos Beach (Airbnb, entire 1BR)</div><p><b>Unavailable.</b> Re-checked Dec 2, 2026: the calendar is blocked Dec 3, 2026–Apr 11, 2027; first open night Apr 12, 2027. It was his Nov 22 pick ($2,328.06/mo, oven confirmed, private garage) — recorded here so it never resurfaces as an option. Joseph covers the Airbnb cost until March 2027.</p></div>
     <div class="card"><div class="t">FINALIST — Furnished 1BR Guesthouse, Long Beach (Airbnb, entire)</div><p><b>His pick, Nov 22.</b> Entire guesthouse, 1 bed / 1 bath, about 8 minutes to downtown with direct 710 access. <b>$2,344.01/mo</b> after the monthly discount (55 nights ≈ $4,297 calculated). Oven CONFIRMED (gas stove + oven, renovated kitchen). Workspace in common space, washer/dryer listed, free street parking. 4.5 stars (2 reviews). <b>Free cancellation before Sat Dec 5, 2026, 3:00 PM PT</b> — after that the first 30 nights are non-refundable. Still bookable for all 55 nights as of Dec 2. <b>Nothing is booked yet.</b> <a href="https://www.airbnb.com/rooms/562225639816781467?check_in=2027-01-04&check_out=2027-02-28&adults=1">Airbnb listing</a></p></div>
     <div class="card"><div class="t">FINALIST — Cozy 1BR/1BA Condo, Downtown Long Beach (Airbnb, entire)</div><p><b>New find, Dec 2, 2026 — the strongest second option.</b> Waterfront / Cesar Chavez Park area. <b>$2,411.04/mo</b> after discount (55 nights Jan 4–Feb 28, 2027). Oven CONFIRMED in the listing text, <b>in-unit laundry</b>, free parking on premises, dedicated workspace. Host Rie. Free cancellation before Sat Dec 5, 2026, 3:00 PM PT. <a href="https://www.airbnb.com/rooms/1724405749210347736">Airbnb listing</a></p></div>
@@ -409,7 +411,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* ---------- Map ---------- */
-var COLORS = { housing:"#7b5ea7", film:"#c0392b", anchor:"#2e7d32", training:"#e07b26", martial:"#0f766e", kids:"#2563eb", parish:"#b8860b", walkable:"#65a30d" };
+var COLORS = { housing:"#7b5ea7", film:"#c0392b", anchor:"#2e7d32", training:"#e07b26", martial:"#0f766e", kids:"#2563eb", parish:"#b8860b", walkable:"#65a30d", community:"#d6336c" };
 var PINS = [
   // Housing
   ["Prince of Peace Abbey","housing",33.19,-117.38,"Benedictine guest house, Oceanside — $30/night incl. meals; retreat/prayer only, NOT a January base"],
@@ -452,6 +454,16 @@ var PINS = [
   ["Bixby Area — walkable 9.6/10","walkable",33.8267,-118.1802,"iHuus walkability 9.6/10, #29 of 50."],
   ["Saint Mary's — walkable 9.5/10","walkable",33.7818,-118.1860,"iHuus walkability 9.5/10, #30 of 50. Around St. Mary Medical Center."],
   ["Poly High District — walkable 9.5/10","walkable",33.7888,-118.1848,"iHuus walkability 9.5/10, #31 of 50. Around Long Beach Poly, Atlantic Ave."],
+  // Community living (added Dec 7, 2026 — his ask: live in community, twin homes / small complexes. Rentals verified Dec 7; free-month specials ride on 10-12 mo leases, nobody offers 6 mo + free month)
+  ["730 Pine Ave — courtyard community","community",33.77602,-118.192,"Willmore City — real courtyard community, central court with seating and landscaped common areas. 2BR/2BA $2,250/mo, unit available now; 1BR $1,875. $1,000 off shown; 10-12 mo leases. (562) 317-8944. Verified Dec 7, 2026."],
+  ["316 Gladys Ave — courtyard + free month","community",33.76893,-118.1577,"Bluff Heights — communal courtyard with picnic/BBQ area. 2BR $2,195/mo, three units open; 2nd month FREE + free app fee, $1,500 deposit. Street parking only; RUBS utilities. (562) 561-1863. Verified Dec 7, 2026."],
+  ["340 W 9th St — 4-unit brick building","community",33.77757,-118.19613,"Willmore City — 1920s 4-unit brick building, the know-everyone-in-a-month size. 2BR $2,000/mo, in-unit laundry, pet-friendly. Move-in about $4,000. Verified Dec 7, 2026."],
+  ["626 Park Ave — 2BR under budget","community",33.77409,-118.13687,"Belmont Heights — 2BR/1BA $2,295/mo, freshly painted, wood-look floors. Verified Dec 7, 2026."],
+  ["355 Coronado Ave — free-month operator","community",33.77023,-118.15381,"Bluff Heights — 1-3BR from $1,995; 2nd month FREE + free app fee, $1,500 deposit. Same operator as 316 Gladys — ask about both together. Verified Dec 7, 2026."],
+  ["LA Eco-Village / Urban Soil co-op","community",34.07251,-118.29063,"117 Bimini Pl, Koreatown — 45-unit limited-equity co-op, about 75 residents, consensus governance, housing costs around half of market. Public tours by reservation (crsp@igc.org). The intentional-community field trip, not the landing spot."],
+  ["Eliot Lane — historic bungalow court","community",33.76898,-118.13559,"Belmont Heights — 30 bungalow-court homes from 1923, its own historic district. Walk it to see the shape in person; no rental attached."],
+  ["Brenner Place — historic court street","community",33.7765,-118.17918,"Ten small Spanish Revival homes (1923, 560 sq ft each) facing each other across one block; the city itself cites its sense of community. Walk-by only."],
+  ["Windward Village — resident-owned co-op","community",33.82125,-118.21606,"3595 Santa Fe Ave, West Long Beach — resident-owned co-op park, 305 homes, guard-gated, pool/clubhouse/playground. Community by ownership; homes from about $140K, rentals occasional."],
   // Film
   ["Laemmle Royal","film",34.05,-118.45,"West LA — premiere night Thu Feb 18, 2027 (held)"],
   ["Lumiere Cinema","film",34.05,-118.40,"Beverly Hills area — run week Feb 19–25, 2027, booked"],
