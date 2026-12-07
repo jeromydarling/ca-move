@@ -96,6 +96,7 @@
     <span><i style="background:#0f766e"></i>Martial arts</span>
     <span><i style="background:#2563eb"></i>Kids &amp; family</span>
     <span><i style="background:#b8860b"></i>Parishes</span>
+    <span><i style="background:#65a30d"></i>Walkable neighborhoods</span>
   </div>
 </section>
 
@@ -252,6 +253,7 @@
 <section>
   <h2>Housing <span class="sub">— January base options</span></h2>
   <div class="grid two">
+    <div class="card"><div class="t">THE GOAL — a walkable neighborhood, with the kids (his word, Dec 7, 2026)</div><p>Beyond the January landing: <b>live in a walkable Long Beach neighborhood with the kids, in a fun apartment.</b> The map now carries every neighborhood at or above the city's walkability average (iHuus ranking, Jul 2026) as green pins, each with its score — 30 neighborhoods from Belmont Park and Alamitos Beach (10/10) down to the Poly High District (9.5/10). Apartment hunting for the family chapter aims inside those pins.</p></div>
     <div class="card"><div class="t">GONE — Comfy Retreat, Alamitos Beach (Airbnb, entire 1BR)</div><p><b>Unavailable.</b> Re-checked Dec 2, 2026: the calendar is blocked Dec 3, 2026–Apr 11, 2027; first open night Apr 12, 2027. It was his Nov 22 pick ($2,328.06/mo, oven confirmed, private garage) — recorded here so it never resurfaces as an option. Joseph covers the Airbnb cost until March 2027.</p></div>
     <div class="card"><div class="t">FINALIST — Furnished 1BR Guesthouse, Long Beach (Airbnb, entire)</div><p><b>His pick, Nov 22.</b> Entire guesthouse, 1 bed / 1 bath, about 8 minutes to downtown with direct 710 access. <b>$2,344.01/mo</b> after the monthly discount (55 nights ≈ $4,297 calculated). Oven CONFIRMED (gas stove + oven, renovated kitchen). Workspace in common space, washer/dryer listed, free street parking. 4.5 stars (2 reviews). <b>Free cancellation before Sat Dec 5, 2026, 3:00 PM PT</b> — after that the first 30 nights are non-refundable. Still bookable for all 55 nights as of Dec 2. <b>Nothing is booked yet.</b> <a href="https://www.airbnb.com/rooms/562225639816781467?check_in=2027-01-04&check_out=2027-02-28&adults=1">Airbnb listing</a></p></div>
     <div class="card"><div class="t">FINALIST — Cozy 1BR/1BA Condo, Downtown Long Beach (Airbnb, entire)</div><p><b>New find, Dec 2, 2026 — the strongest second option.</b> Waterfront / Cesar Chavez Park area. <b>$2,411.04/mo</b> after discount (55 nights Jan 4–Feb 28, 2027). Oven CONFIRMED in the listing text, <b>in-unit laundry</b>, free parking on premises, dedicated workspace. Host Rie. Free cancellation before Sat Dec 5, 2026, 3:00 PM PT. <a href="https://www.airbnb.com/rooms/1724405749210347736">Airbnb listing</a></p></div>
@@ -407,7 +409,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* ---------- Map ---------- */
-var COLORS = { housing:"#7b5ea7", film:"#c0392b", anchor:"#2e7d32", training:"#e07b26", martial:"#0f766e", kids:"#2563eb", parish:"#b8860b" };
+var COLORS = { housing:"#7b5ea7", film:"#c0392b", anchor:"#2e7d32", training:"#e07b26", martial:"#0f766e", kids:"#2563eb", parish:"#b8860b", walkable:"#65a30d" };
 var PINS = [
   // Housing
   ["Prince of Peace Abbey","housing",33.19,-117.38,"Benedictine guest house, Oceanside — $30/night incl. meals; retreat/prayer only, NOT a January base"],
@@ -419,6 +421,37 @@ var PINS = [
   ["Apartment Life — The Paseos at Montclair North","housing",34.09,-117.68,"4914 Olive St, Montclair — REJECTED Nov 9, 2026, closed (see Housing)"],
   ["Comfy Retreat — Alamitos Beach (Airbnb)","housing",33.77,-118.16,"UNAVAILABLE — calendar blocked Dec 3, 2026–Apr 11, 2027 (re-checked Dec 2). Was his Nov 22 pick at $2,328/mo"],
   ["Furnished 1BR Guesthouse (Airbnb finalist)","housing",33.78,-118.19,"Entire guesthouse, $2,344/mo, gas oven confirmed — his pick Nov 22 (location approx., ~8 min to downtown)"],
+  // Walkable neighborhoods (iHuus walkability ranking, updated Jul 8, 2026 — every neighborhood at or above the 9.37 city average; Island Grissom excluded, it is an offshore oil island)
+  ["Belmont Park — walkable 10/10","walkable",33.7655,-118.1372,"iHuus walkability 10/10, #1 of 50. Beachfront by Belmont Pier. The goal: a walkable neighborhood with the kids in a fun apartment."],
+  ["Alamitos Beach — walkable 10/10","walkable",33.7652,-118.1829,"iHuus walkability 10/10, #2 of 50. Condos and apartments between downtown and Belmont Shore; the Comfy Retreat finalist sat here."],
+  ["Peninsula — walkable 10/10","walkable",33.7488,-118.1228,"iHuus walkability 10/10, #3 of 50. Bay on one side, ocean on the other."],
+  ["Belmont Heights — walkable 10/10","walkable",33.7663,-118.1508,"iHuus walkability 10/10, #4 of 50. Historic homes and apartments above the Shore."],
+  ["Imperial Estates — walkable 10/10","walkable",33.8184,-118.0707,"iHuus walkability 10/10, #5 of 50. East Long Beach, by El Dorado Park."],
+  ["Hellman — walkable 10/10","walkable",33.7767,-118.1758,"iHuus walkability 10/10, #6 of 50. Historic district just east of downtown."],
+  ["El Dorado South — walkable 10/10","walkable",33.8187,-118.0733,"iHuus walkability 10/10, #7 of 50. East Long Beach by El Dorado Park."],
+  ["Cambodia Town — walkable 10/10","walkable",33.7824,-118.1609,"iHuus walkability 10/10, #8 of 50. The Anaheim Street corridor, Midtown."],
+  ["East Village — walkable 10/10","walkable",33.7702,-118.1833,"iHuus walkability 10/10, #10 of 50. Arts District lofts and condos, car-optional."],
+  ["East Side — walkable 10/10","walkable",33.7808,-118.1495,"iHuus walkability 10/10, #11 of 50."],
+  ["Carroll Park — walkable 10/10","walkable",33.7699,-118.1629,"iHuus walkability 10/10, #12 of 50. Historic district by the bluff."],
+  ["Bluff Park — walkable 10/10","walkable",33.7626,-118.1606,"iHuus walkability 10/10, #13 of 50. Ocean Blvd bluff, museum lawn."],
+  ["Rose Park — walkable 10/10","walkable",33.7754,-118.1569,"iHuus walkability 10/10, #14 of 50. Historic homes, 4th Street / Retro Row edge."],
+  ["Bluff Heights — walkable 10/10","walkable",33.7681,-118.1601,"iHuus walkability 10/10, #15 of 50. Broadway corridor shops and cafes."],
+  ["Belmont Shore — walkable 10/10","walkable",33.7583,-118.1375,"iHuus walkability 10/10, #16 of 50. 2nd Street shops, beach, bay."],
+  ["Lakewood Village — walkable 10/10","walkable",33.8396,-118.1333,"iHuus walkability 10/10, #17 of 50. Northeast Long Beach."],
+  ["Rancho Estates — walkable 9.9/10","walkable",33.8149,-118.0956,"iHuus walkability 9.9/10, #18 of 50."],
+  ["The Plaza — walkable 9.9/10","walkable",33.8215,-118.1253,"iHuus walkability 9.9/10, #19 of 50."],
+  ["El Dorado Park Estates — walkable 9.8/10","walkable",33.8177,-118.0770,"iHuus walkability 9.8/10, #20 of 50."],
+  ["Sunrise — walkable 9.8/10","walkable",33.8021,-118.1832,"iHuus walkability 9.8/10, #21 of 50."],
+  ["Naples — walkable 9.8/10","walkable",33.7570,-118.1230,"iHuus walkability 9.8/10, #22 of 50. Canal-side walks on Alamitos Bay."],
+  ["City College Area — walkable 9.7/10","walkable",33.7912,-118.1741,"iHuus walkability 9.7/10, #23 of 50. Around LBCC's Pacific Coast Campus."],
+  ["Los Altos — walkable 9.7/10","walkable",33.7962,-118.1158,"iHuus walkability 9.7/10, #24 of 50. East Long Beach shopping center living."],
+  ["Bixby Knolls — walkable 9.7/10","walkable",33.8315,-118.1850,"iHuus walkability 9.7/10, #25 of 50. Walkable along the Atlantic Ave corridor."],
+  ["Downtown — walkable 9.6/10","walkable",33.7676,-118.1895,"iHuus walkability 9.6/10, #26 of 50. The city's most walkable core; the downtown condo finalist sits here."],
+  ["Zaferia — walkable 9.6/10","walkable",33.7833,-118.1592,"iHuus walkability 9.6/10, #27 of 50. Home to the Zaferia Junction community garden (90+ plots)."],
+  ["Wrigley — walkable 9.6/10","walkable",33.7962,-118.2018,"iHuus walkability 9.6/10, #28 of 50. West side, by the LA River path."],
+  ["Bixby Area — walkable 9.6/10","walkable",33.8267,-118.1802,"iHuus walkability 9.6/10, #29 of 50."],
+  ["Saint Mary's — walkable 9.5/10","walkable",33.7818,-118.1860,"iHuus walkability 9.5/10, #30 of 50. Around St. Mary Medical Center."],
+  ["Poly High District — walkable 9.5/10","walkable",33.7888,-118.1848,"iHuus walkability 9.5/10, #31 of 50. Around Long Beach Poly, Atlantic Ave."],
   // Film
   ["Laemmle Royal","film",34.05,-118.45,"West LA — premiere night Thu Feb 18, 2027 (held)"],
   ["Lumiere Cinema","film",34.05,-118.40,"Beverly Hills area — run week Feb 19–25, 2027, booked"],
