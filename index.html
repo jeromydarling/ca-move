@@ -62,6 +62,16 @@
   .progress-strip .count { background: #eef1ea; border-color: #d4dacb; }
   .progress-strip .count span { color: #5c665c; }
   footer { color: #6a7468; font-size: 13px; text-align: center; padding: 6px 0 4px; }
+  .tabbar { position: sticky; top: 0; z-index: 1200; background: #22301f; box-shadow: 0 1px 6px rgba(0,0,0,.25); margin-bottom: 16px; }
+  .tabbar .wrap { padding-top: 9px; padding-bottom: 9px; }
+  .tabrow { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tabrow::-webkit-scrollbar { display: none; }
+  .tabbtn { flex: 0 0 auto; font: inherit; font-size: 14px; font-weight: 600; color: #cfd8c8; background: transparent; border: 1px solid #47603f; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .tabbtn:hover { background: #2e4229; color: #f2f4ee; }
+  .tabbtn.active { background: #f2f4ee; color: #22301f; border-color: #f2f4ee; }
+  section[hidden] { display: none !important; }
+  details.group > summary::after { content: "\25B8"; float: right; color: #5c665c; font-weight: 400; }
+  details.group[open] > summary::after { content: "\25BE"; }
   @media (max-width: 480px) { #map { height: 320px; } h1 { font-size: 23px; } section { padding: 13px 12px 8px; } }
 </style>
 </head>
@@ -74,18 +84,26 @@
       <div class="count"><b>90</b><span>Applications tracked</span></div>
       <div class="count"><b>9</b><span>Housing leads</span></div>
       <div class="count"><b>72</b><span>CROS LA prospects</span></div>
-      <div class="count"><b>75</b><span>Map pins</span></div>
+      <div class="count"><b>111</b><span>Map pins</span></div>
     </div>
   </div>
 </header>
+<nav class="tabbar"><div class="wrap"><div class="tabrow">
+  <button class="tabbtn active" data-go="overview">Overview</button>
+  <button class="tabbtn" data-go="map">Map</button>
+  <button class="tabbtn" data-go="applications">Applications</button>
+  <button class="tabbtn" data-go="housing">Housing</button>
+  <button class="tabbtn" data-go="family">Kids &amp; Parishes</button>
+  <button class="tabbtn" data-go="prospects">CROS Prospects</button>
+</div></div></nav>
 <div class="wrap">
 
-<section>
+<section data-tab="overview">
   <h2>The shape of it</h2>
   <p>Jeromy Darling (single father of four, New Prague MN) is moving to California permanently (decided Nov 14, 2026). He arrives solo in early January 2027, settles in Long Beach, and builds work and income while preparing the Los Angeles launch of his Catholic feature film <i>His Name Is Michael</i>. February is the film's LA moment: premiere at Laemmle Royal (West LA) Thu Feb 18, 2027, then a booked run week at Lumiere Cinema, Feb 19–25, 2027 — 21 shows at 1pm / 4pm / 7pm. The kids and shared custody stay anchored in Minnesota at first; the California home he builds toward is family-capable.</p>
 </section>
 
-<section>
+<section data-tab="map">
   <h2>Map <span class="sub">— jobs, housing, the film, the kids, and parishes</span></h2>
   <div id="map"></div>
   <div class="legend">
@@ -101,7 +119,7 @@
   </div>
 </section>
 
-<section>
+<section data-tab="applications">
   <h2>Applications board</h2>
 
   <details class="group" open>
@@ -136,7 +154,7 @@
     </div>
   </details>
 
-  <details class="group" open>
+  <details class="group">
     <summary>Para / substitute pools <span class="n">(4)</span></summary>
     <div class="rows">
       <div class="row"><div class="t">LBUSD — Instructional Aide, Expanded Learning</div><div class="meta">$20.56–$25.47/hr · PT &lt;20 hrs/wk · Long Beach USD</div><div class="status"><span class="pill sent">Submitted Nov 22</span> Status "Application Received," ahead of the Nov 24, 4:30pm Pacific close. Next steps come by mail/email (screening, possible written exam, eligibility list).</div></div>
@@ -146,7 +164,7 @@
     </div>
   </details>
 
-  <details class="group" open>
+  <details class="group">
     <summary>Training &amp; fitness <span class="n">(32)</span></summary>
     <div class="rows">
       <div class="row"><div class="t">Cooper Life — Coach: PT / Health &amp; Fitness + PA services (ILS &amp; community integration), via Gina Tapia</div><div class="meta">PT $75/hr · PA/ILS $50/hr · clients statewide CA, matched close to coaches · HQ Orange County</div><div class="status"><span class="pill">Already a Cooper Life coach — hired Feb 2026</span> Hired under Cooper Life's MN expansion (offer letter Feb 16, 2026 from Gina Tapia, Family &amp; Coach Services Coordinator — gina@cooperlife.co, 949-632-0604); did health &amp; fitness coaching for a client with disabilities; payroll Paychex Flex, scheduling via When I Work. <b>Texts Nov 12, 2026 (live):</b> Jeromy told Gina he is moving to SoCal in January for good and asked for consistent LA work. Gina: the majority of clients are in CA, new clients arrive on her intake, she matches coaches and clients as close as possible so nobody drives far, and clients are throughout the state so Upland works; she asked if he would also provide PA services for clients who need ILS/community integration at $50/hr (PT is $75/hr). Jeromy: absolutely — he has done more of that than training, can start in January, and can aim his apartment search at an existing client cluster. Awaiting her reply on where the cluster is. Cooper Life runs two arms: community fitness/lifestyle programming for apartment communities and corporate centers (<a href="https://www.cooperlife.co/about-cooper-life">cooperlife.co</a>, CEO Josh Cooper, Orange County) and disability services — ABA, independent living services, health &amp; fitness coaching — funded through CA Regional Centers / the Self-Determination Program (<a href="https://www.cooperlife.life/">cooperlife.life</a>)</div></div>
@@ -185,7 +203,7 @@
     </div>
   </details>
 
-  <details class="group" open>
+  <details class="group">
     <summary>Martial arts <span class="n">(10)</span></summary>
     <div class="rows">
       <div class="row"><div class="t">TumbleKick Studios — Children's TKD Instructor PT</div><div class="meta">$22–30/hr · Studio City</div><div class="status"><span class="pill sent">Emailed Nov 1</span></div></div>
@@ -202,7 +220,7 @@
     </div>
   </details>
 
-  <details class="group" open>
+  <details class="group">
     <summary>Leasing &amp; housing-linked <span class="n">(3)</span></summary>
     <div class="rows">
       <div class="row"><div class="t">Greystar — Leasing Professional, Rancho Cucamonga (272 units)</div><div class="meta">$22–23/hr FT · Rancho Cucamonga</div><div class="status"><span class="pill sent">Submitted Nov 9</span> via Workday — "Application Received" (Req R1026_0204690); cover letter NOT uploaded (the Workday flow had no cover-letter field)</div></div>
@@ -211,7 +229,7 @@
     </div>
   </details>
 
-  <details class="group" open>
+  <details class="group">
     <summary>Consulting — tech bench, CROS LLC <span class="n">(7)</span></summary>
     <div class="rows">
       <div class="row"><div class="t">A.Team — AI Architect + Fractional CTO</div><div class="meta">$115/hr · $15,000/mo minimum · Remote</div><div class="status"><span class="pill closed">Declined Nov 13</span> A.Team emailed Nov 13: not a fit "at the moment"; reapply in 12 months or appeal with a Loom + a paragraph (no appeal deadline stated). No appeal decision yet.</div></div>
@@ -224,7 +242,7 @@
     </div>
   </details>
 
-  <details class="group" open>
+  <details class="group">
     <summary>Consulting — growth &amp; fundraising <span class="n">(4)</span></summary>
     <div class="rows">
       <div class="row"><div class="t">Go Fractional — fractional growth/marketing leader</div><div class="meta">$115/hr · Remote</div><div class="status"><span class="pill sent">Applied Nov 12</span> membership PENDING review (Marketing category; tech leadership as secondary capability); growth capability statement uploaded; approval brings a get-to-know-you call, then the profile unlocks</div></div>
@@ -234,7 +252,7 @@
     </div>
   </details>
 
-  <details class="group" open>
+  <details class="group">
     <summary>Closed / not pursued <span class="n">(10)</span></summary>
     <div class="rows">
       <div class="row"><div class="t">McDermott Will &amp; Schulte — Applied AI Solutions Analyst</div><div class="meta">$93,000–$169,000 · Remote-first</div><div class="status"><span class="pill closed">Posting closed Nov 22</span> Verified closed in the firm's own Workday at submit time (the LinkedIn text had still looked live that morning). Packet complete and ready to fire if the role reposts.</div></div>
@@ -251,7 +269,7 @@
   </details>
 </section>
 
-<section>
+<section data-tab="housing">
   <h2>Housing <span class="sub">— January base options</span></h2>
   <div class="grid two">
     <div class="card"><div class="t">THE GOAL — a walkable neighborhood, with the kids (his word, Dec 7, 2026)</div><p>Beyond the January landing: <b>live in a walkable Long Beach neighborhood with the kids, in a fun apartment.</b> The map now carries every neighborhood at or above the city's walkability average (iHuus ranking, Jul 2026) as green pins, each with its score — 30 neighborhoods from Belmont Park and Alamitos Beach (10/10) down to the Poly High District (9.5/10). Apartment hunting for the family chapter aims inside those pins.</p></div>
@@ -271,7 +289,7 @@
   <p class="muted">Standing extra: climate-controlled storage ~$150–250/mo (needed either way).</p>
 </section>
 
-<section>
+<section data-tab="housing">
   <h2>Studio / workspace <span class="sub">— Nov 15 Century City sweep below; superseded by the Dec 2, 2026 Long Beach sweep</span></h2>
   <p><b>Dec 2, 2026 update — Long Beach sweep (full file: workspace-long-beach-dec02.md).</b> With Long Beach settled, the hunt re-ran around the base. Top options: <b>International City Studios</b>, Signal Hill (~3 mi) — lockouts from $400/mo, 24-hr access, climate-controlled; inquiry emailed Dec 2 (booking@internationalcitystudios.com), awaiting reply. <b>Lockout Music Studios</b>, Long Beach (302 E Anaheim St + 1975 Long Beach Blvd) — from ~$525/mo, 24/7, all-inclusive, month-to-month; inquiry texted Dec 2 and lead form submitted; <b>tour set for Tue Jan 5, 2027, 4:00pm PT</b> at 1975 Long Beach Blvd. Also: The Artist Co-op (1330 Gladys Ave, $500–750/mo, waitlist only), ReadySpaces Gardena (from ~$520/mo), LB Work Club downtown (private office $499/mo, desk-only). A shared-kitchens sweep for Kibret/Culina ran the same day — Partake Collective (456 Elm Ave, downtown Long Beach) is the anchor option. The Century City cards below are the earlier Nov 15 record.</p>
   <p>Ordinary self-storage is OUT as a workspace: Extra Space and CubeSmart prohibit working in a unit in their own published terms, and most units have no outlets. The real products are music lockouts and flex suites. Target ~$500/mo within 10–15 mi of Century City (Equinox, 10220 Constellation Blvd). <b>Nothing private + verified exists at $500 inside the ring — every in-budget option trades distance, size, sharing, or an unpublished price. Several need a phone call to price.</b></p>
@@ -288,7 +306,7 @@
   <p class="muted">Also checked: Black Diamond Studios (Lincoln Heights, price unpublished, waitlist); Saltbox Torrance (starter $430/mo, XS $800/mo, ~20–22 mi, music use unverified); Portal FlexSpace DTLA and WareSpace (from $1,000/mo). Storage-chain policy sources: <a href="https://www.extraspace.com/self-storage/faq/can-you-run-a-business-out-of-a-storage-unit/">Extra Space FAQ</a> · <a href="https://www.cubesmart.com/legal/rulesandregulations/">CubeSmart rules</a> · <a href="https://www.cubesmart.com/storage/business-storage/contractor-storage/">CubeSmart contractor page (the one conflicted exception — powered units advertised for equipment storage only)</a>. Full research file: workspace-options-century-city-nov15.md in the move folder.</p>
 </section>
 
-<section>
+<section data-tab="overview">
   <h2>Timeline <span class="sub">— Nov 2026 → Feb 2027</span></h2>
   <ul class="tight">
     <li><b>Mon Nov 2, 2026:</b> Catholic Order of Foresters decision call, 2:00pm CT (fiscal sponsorship — the grant engine's gate).</li>
@@ -311,7 +329,7 @@
   </ul>
 </section>
 
-<section>
+<section data-tab="overview">
   <h2>Money tally <span class="sub">— ranges/estimates from the plan</span></h2>
   <h3>Income streams — monthly run-rate once ramped (Jan–Feb beachhead)</h3>
   <ul class="tight">
@@ -333,7 +351,7 @@
   <p><b>Bottom line from the plan:</b> training + instructing income roughly covers low-tier housing + food; the beachhead's real product is in-person interviews + the film launch at near-zero burn. If the Defend Our Daughters engagement is approved, its $2,500/mo alone covers low-tier housing + food and the training income becomes cushion.</p>
 </section>
 
-<section>
+<section data-tab="overview">
   <h2>Drive discipline <span class="sub">— live in ONE cluster per phase</span></h2>
   <p><b>The rule:</b> live in one cluster per phase; take jobs inside that cluster; cross-cluster trips are scheduled exceptions, not commutes.</p>
   <div class="grid three">
@@ -353,7 +371,7 @@
   <p><b>Settled shape (Nov 22–23, 2026):</b> one base — Long Beach. OC and LA are day-trip clusters from it; the longest regular drives are ~30 mi (Life Time Laguna Niguel) and ~35 mi (Equinox Century City). A standard working week runs ~$57 in gas at the Nov 23 AAA basis; a heavy week ~$88.</p>
 </section>
 
-<section>
+<section data-tab="family">
   <h2>Kids in LA <span class="sub">— community, camps &amp; Wyatt's work (researched Nov 22, 2026)</span></h2>
   <p>The kids stay anchored in Minnesota and fly in roughly monthly, so everything here is weighted toward what a visiting kid can actually walk into: weekly youth nights, park days, and single-day events. Corridor verdict: <b>Long Beach has the deepest verified teen infrastructure</b>; the SGV works if aimed at Monterey Park / West Covina / Pomona (El Monte itself is thin); the Westside has the biggest parishes but the least published drop-in teen programming.</p>
   <div class="grid two">
@@ -368,7 +386,7 @@
   <p class="muted">Full research: kids-community-and-wyatt-work-nov22.md in the move folder. Nothing contacted yet — the first doors get knocked on once the housing corridor settles.</p>
 </section>
 
-<section>
+<section data-tab="family">
   <h2>Parishes <span class="sub">— where to attend Mass (researched Nov 22, 2026)</span></h2>
   <p>Chosen for beauty and sacred music, not outreach — these are for his own Sundays. If the landing is Long Beach, the strongest traditional parish in the area is already there. If it is El Monte side, the SGV pair covers him. The LA landmarks are pilgrimage Sundays.</p>
   <div class="grid two">
@@ -384,7 +402,7 @@
   <p class="muted">Researched Nov 22, 2026 from parish and directory sources. Mass times as published then; re-verify before the first drive.</p>
 </section>
 
-<section>
+<section data-tab="prospects">
   <h2>CROS LA Prospects <span class="sub">— CRM</span></h2>
   <p>Prospects for four CROS federation apps, researched Nov 2, 2026. Research only — nobody has been contacted yet. Each prospect's door was hunted in order: the organization's own website (read fully), its Facebook About/Contact info, its Instagram, then Google. The door source is noted on every entry. A fifth stream — Saltatio for dance studios — was researched Nov 8, 2026 and is summarized below the CRM; its 20-studio pool is held until the dance fork is built.</p>
   <div class="progress-strip">
@@ -620,7 +638,7 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 var crmEl = document.getElementById("crm");
 CRM.forEach(function(group){
   var d = document.createElement("details");
-  d.className = "group"; d.open = true;
+  d.className = "group"; d.open = false;
   var html = "<summary>" + esc(group.app) + " <span class=\"n\">(" + group.prospects.length + ") — " + esc(group.tag) + "</span></summary><div class=\"rows\">";
   group.prospects.forEach(function(p){
     html += "<div class=\"prospect\"><div class=\"t\">" + esc(p.name) + " <span class=\"loc\">· " + esc(p.loc) + "</span></div>";
@@ -638,6 +656,32 @@ CRM.forEach(function(group){
   d.innerHTML = html;
   crmEl.appendChild(d);
 });
+</script>
+<script>
+/* ---------- Tabs (added Dec 7, 2026) ---------- */
+(function(){
+  var order = ["overview","map","applications","housing","family","prospects"];
+  var btns = document.querySelectorAll(".tabbtn");
+  var secs = document.querySelectorAll("section[data-tab]");
+  var bar = document.querySelector(".tabbar");
+  function show(name){
+    secs.forEach(function(s){ s.hidden = s.getAttribute("data-tab") !== name; });
+    btns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-go") === name); });
+    if (name === "map" && window.map) {
+      setTimeout(function(){
+        map.invalidateSize();
+        if (window.bounds && bounds.length) map.fitBounds(bounds, { padding: [18,18] });
+      }, 60);
+    }
+    if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  }
+  btns.forEach(function(b){ b.addEventListener("click", function(){
+    show(b.getAttribute("data-go"));
+    window.scrollTo(0, bar.offsetTop);
+  }); });
+  var start = (location.hash || "").replace("#", "");
+  show(order.indexOf(start) >= 0 ? start : "overview");
+})();
 </script>
 </body>
 </html>
