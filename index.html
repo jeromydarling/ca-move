@@ -668,16 +668,18 @@ CRM.forEach(function(group){
     secs.forEach(function(s){ s.hidden = s.getAttribute("data-tab") !== name; });
     btns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-go") === name); });
     if (name === "map" && window.map) {
-      setTimeout(function(){
+      var fixMap = function(){
         map.invalidateSize();
         if (window.bounds && bounds.length) map.fitBounds(bounds, { padding: [18,18] });
-      }, 60);
+      };
+      setTimeout(fixMap, 60);
+      setTimeout(fixMap, 500);
     }
     if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
   }
   btns.forEach(function(b){ b.addEventListener("click", function(){
     show(b.getAttribute("data-go"));
-    window.scrollTo(0, bar.offsetTop);
+    requestAnimationFrame(function(){ setTimeout(function(){ window.scrollTo(0, bar.offsetTop); }, 30); });
   }); });
   var start = (location.hash || "").replace("#", "");
   show(order.indexOf(start) >= 0 ? start : "overview");
