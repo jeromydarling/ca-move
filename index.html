@@ -677,12 +677,21 @@ CRM.forEach(function(group){
     }
     if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
   }
+  function scrollToTab(name){
+    var first = document.querySelector('section[data-tab="' + name + '"]');
+    if (!first) return;
+    var y = first.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 10;
+    window.scrollTo(0, Math.max(0, y));
+  }
   btns.forEach(function(b){ b.addEventListener("click", function(){
-    show(b.getAttribute("data-go"));
-    requestAnimationFrame(function(){ setTimeout(function(){ window.scrollTo(0, bar.offsetTop); }, 30); });
+    var name = b.getAttribute("data-go");
+    show(name);
+    requestAnimationFrame(function(){ setTimeout(function(){ scrollToTab(name); }, 30); });
   }); });
   var start = (location.hash || "").replace("#", "");
-  show(order.indexOf(start) >= 0 ? start : "overview");
+  var startValid = order.indexOf(start) >= 0;
+  show(startValid ? start : "overview");
+  if (startValid) setTimeout(function(){ scrollToTab(start); }, 60);
 })();
 </script>
 </body>
